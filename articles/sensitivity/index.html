@@ -20,7 +20,7 @@
 <nav class="sitebar"><a href="../../">Jatin Garg</a><a href="../../#writing">All writing</a></nav>
 <style>
 /* Essay variant of the site's paper style: one justified Latin Modern column, unnumbered sections,
-   numbered figures and equations. Two chart series only: s1 (blue, more sensitive / now)
+   numbered figures and an equation. Two chart series only: s1 (blue, more sensitive)
    and s2 (orange, less sensitive). */
 :root { --site-bg: #ffffff; --site-fg: #141414; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --site-bg: #15171b; --site-fg: #e9e7e2; color-scheme: dark; } }
@@ -47,7 +47,6 @@ body { margin: 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); paddi
 .paper .chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .paper .chart .ln.s1 { stroke: var(--s1); }
 .paper .chart .ln.s2 { stroke: var(--s2); }
-.paper .chart .ln.ref { stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 5 4; }
 .paper .chart .dot { fill: var(--s1); stroke: var(--paper); stroke-width: 2; }
 .paper .chart .dot.s2 { fill: var(--s2); }
 .paper .chart .mark { stroke: var(--axis); stroke-width: 1; stroke-dasharray: 2 3; }
@@ -57,16 +56,9 @@ body { margin: 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); paddi
 .paper .sw { display: inline-block; width: 1.1rem; height: 2px; flex: none; }
 .paper .sw.s1 { background: var(--s1); }
 .paper .sw.s2 { background: var(--s2); }
-.paper .sw.ref { background: repeating-linear-gradient(90deg, var(--ink-2) 0 5px, transparent 5px 8px); }
 .paper .tt-pop .sw { width: .8rem; height: 2px; }
 
-/* sliders */
-.paper .controls { max-width: 24rem; font-size: .92rem; margin: .2rem 0 .8rem; }
-.paper .controls label { display: flex; justify-content: space-between; gap: .6rem; margin-bottom: .2rem; }
-.paper .controls input[type="range"] { width: 100%; accent-color: var(--s1); margin: 0; }
-.paper .controls input:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
-.paper .controls output { font-variant-numeric: tabular-nums; }
-.paper .readout { font-size: .92rem; text-indent: 0; text-align: left; margin: .4rem 0 0; color: var(--ink-2); }
+ font-size: .92rem; text-indent: 0; text-align: left; margin: .4rem 0 0; color: var(--ink-2); }
 </style>
 
 <article class="paper essay">
@@ -114,41 +106,19 @@ body { margin: 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); paddi
 
   <p>I showed you a very awesome example of this in <a href="https://rivalq.github.io/articles/signals/">Signals</a> ^-^: “Byeee”. Imagine I am talking to someone, maybe someone close, and I notice something: some change in their texts, and of course the trigger, a “Bye” with fewer e’s than usual. (The e’s work a lot like the l’s in “lol” from <a href="https://rivalq.github.io/articles/abstractions/">Abstractions</a>.) That noticing is the sensitivity. How I react to it is the reactivity. I can totally lose my mind and start overthinking, a strong reaction. Or maybe, with time, I learn to dampen my reactions. I might still overthink, but not in a way that impacts my daily routine. That doesn’t mean I have become less sensitive, or even less reactive. It’s just that I might have built good regulation over time: when that event triggers me, the reaction still goes to its peak for a short time, but I manage to settle it quickly.</p>
 
-  <p>Psychologists who study the timing of emotions split a reaction into the same kind of parts: the threshold for reacting at all, how high it peaks, how fast it rises, and how long it takes to recover <span class="cite">[3]</span>. For me, regulation works mostly on the last one. A simple way to write it:</p>
-
-  <div class="eq">
-    <math display="block"><mi>r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>r</mi><mtext>peak</mtext></msub><mspace width="0.1em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mo>/</mo><mi>τ</mi></mrow></msup></math>
-    <span class="eqno">(2)</span>
-  </div>
-
-  <p class="cont noindent">where <i>r</i>(<i>t</i>) is how strongly I am still reacting <i>t</i> hours after the trigger, and <i>τ</i> is how long it takes to settle. It’s the same decay as the half-life in <a href="https://rivalq.github.io/articles/attachment/">Attachment</a>, with <i>t</i><sub>1/2</sub> = <i>τ</i> ln 2. Regulation didn’t shrink my <i>r</i><sub>peak</sub> much. It shrank <i>τ</i>.</p>
-
-  <figure id="fig-settle">
-    <div class="controls">
-      <label for="tau"><span>Settling time <i>τ</i></span> <output id="tau-v" for="tau">1.5 hours</output></label>
-      <input type="range" id="tau" min="0.5" max="8" step="0.5" value="1.5">
-    </div>
-    <div class="legend"><span><i class="sw s1"></i>Now</span><span><i class="sw ref"></i>Before, <i>τ</i> = 8 hours</span></div>
-    <div class="chart short" id="chart-settle" role="img" aria-label="How strongly I am still reacting in the hours after a trigger, for the settling time you choose and for 8 hours"></div>
-    <p class="readout" id="tau-read"></p>
-    <figcaption><span class="lab">Figure 2.</span> Equation (2) after one trigger, with the same peak both times. The dashed line settles with <i>τ</i> = 8 hours, the blue one with the <i>τ</i> you choose. Above the dotted line, the reaction takes over the day. Toy numbers, not measurements.</figcaption>
-  </figure>
-
-  <p>With <i>τ</i> = 8 hours, a reaction that starts at 9 pm is still above the line at 6 in the morning. That’s the “whole day, and night” from the comment above.</p>
-
   <h2>Different weights</h2>
 
   <p>Let’s talk about why sensitivity varies so much between people. With the ML analogy, we can say each of us has a different network of neurons, essentially different weights, and this structure is not fixed at birth. It keeps evolving. The environment two children are born into is a strong candidate for deciding their sensitivity. Genetics, experiences (long-term history) and current state (short-term history) can also shape a selective sensitivity to particular things, like the comment above.</p>
 
-  <p>The double-edged sword shows up here too. The usual view was that some people are simply more vulnerable: put them in a bad environment and they do worse. Jay Belsky and Michael Pluess collected the evidence for a different view, which they call differential susceptibility: the same people who are hurt most by a harsh environment also gain the most from a supportive one <span class="cite">[4]</span>. Sensitivity is not a weakness that only shows up in bad conditions. It’s a stronger response to conditions, good or bad.</p>
+  <p>The double-edged sword shows up here too. The usual view was that some people are simply more vulnerable: put them in a bad environment and they do worse. Jay Belsky and Michael Pluess collected the evidence for a different view, which they call differential susceptibility: the same people who are hurt most by a harsh environment also gain the most from a supportive one <span class="cite">[3]</span>. Sensitivity is not a weakness that only shows up in bad conditions. It’s a stronger response to conditions, good or bad.</p>
 
-  <p>In <a href="https://rivalq.github.io/articles/attachment/">Attachment</a> I wrote that you can get intensely attached to someone you met only a few months ago, based on the sensitivity of your brain. This is that sensitivity, and it isn’t rare. In one study of 906 adults, about 31% came out as highly sensitive, 29% as low, and 40% in between. In a follow-up experiment, the most sensitive group also reacted more strongly when the researchers tried to put them in a good mood <span class="cite">[5]</span>.</p>
+  <p>In <a href="https://rivalq.github.io/articles/attachment/">Attachment</a> I wrote that you can get intensely attached to someone you met only a few months ago, based on the sensitivity of your brain. This is that sensitivity, and it isn’t rare. In one study of 906 adults, about 31% came out as highly sensitive, 29% as low, and 40% in between. In a follow-up experiment, the most sensitive group also reacted more strongly when the researchers tried to put them in a good mood <span class="cite">[4]</span>.</p>
 
   <h2>Smoke detectors</h2>
 
   <p>Being sensitive also doesn’t mean you always pick the right signals. Imagine two types of smoke detectors. One picks up smoke late, but is usually very accurate. The other is very sensitive and picks it up early, but can raise false alarms. The same probably goes for me. I notice a lot of stuff. Sometimes I pick it up correctly, and sometimes I am just worrying about nothing, a false alarm, which, you know, can be very tiring over a longer horizon. The silent partner from <a href="https://rivalq.github.io/articles/signals/">Signals</a> was one of these false alarms. Nothing was wrong, and the alarm went off anyway.</p>
 
-  <p>The psychiatrist Randolph Nesse calls this the smoke detector principle. When a false alarm is cheap and a miss is very costly, an alarm that goes off far too often is the right design, and he argues that natural selection tuned our defences, like fear and anxiety, in exactly this way <span class="cite">[6]</span>. That makes sense for a fire, or a tiger. It is just very tiring for a text. Trading systems have the same problem: the strategy decides whether to react to its alpha, and with too low a threshold it trades on noise and pays fees every time. A mind with a low threshold pays too, just not in fees.</p>
+  <p>The psychiatrist Randolph Nesse calls this the smoke detector principle. When a false alarm is cheap and a miss is very costly, an alarm that goes off far too often is the right design, and he argues that natural selection tuned our defences, like fear and anxiety, in exactly this way <span class="cite">[5]</span>. That makes sense for a fire, or a tiger. It is just very tiring for a text. Trading systems have the same problem: the strategy decides whether to react to its alpha, and with too low a threshold it trades on noise and pays fees every time. A mind with a low threshold pays too, just not in fees.</p>
 
   <h2>Keeping the upside</h2>
 
@@ -158,7 +128,6 @@ body { margin: 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); paddi
   <ol class="refs">
     <li>Elaine N. Aron and Arthur Aron, “Sensory-processing sensitivity and its relation to introversion and emotionality”, <i>Journal of Personality and Social Psychology</i> 73, 345–368 (1997). <a href="https://doi.org/10.1037/0022-3514.73.2.345">doi.org</a></li>
     <li>Bianca P. Acevedo, Elaine N. Aron, Arthur Aron, Matthew-Donald Sangster, Nancy Collins and Lucy L. Brown, “The highly sensitive brain: an fMRI study of sensory processing sensitivity and response to others’ emotions”, <i>Brain and Behavior</i> 4, 580–594 (2014). <a href="https://doi.org/10.1002/brb3.242">doi.org</a></li>
-    <li>Richard J. Davidson, “Affective style and affective disorders: perspectives from affective neuroscience”, <i>Cognition and Emotion</i> 12, 307–330 (1998). <a href="https://doi.org/10.1080/026999398379628">doi.org</a></li>
     <li>Jay Belsky and Michael Pluess, “Beyond diathesis stress: differential susceptibility to environmental influences”, <i>Psychological Bulletin</i> 135, 885–908 (2009). <a href="https://doi.org/10.1037/a0017376">doi.org</a></li>
     <li>Francesca Lionetti, Arthur Aron, Elaine N. Aron, G. Leonard Burns, Jadzia Jagiellowicz and Michael Pluess, “Dandelions, tulips and orchids: evidence for the existence of low-sensitive, medium-sensitive and high-sensitive individuals”, <i>Translational Psychiatry</i> 8, 24 (2018). <a href="https://doi.org/10.1038/s41398-017-0090-6">doi.org</a></li>
     <li>Randolph M. Nesse, “Natural selection and the regulation of defenses: a signal detection analysis of the smoke detector principle”, <i>Evolution and Human Behavior</i> 26, 88–105 (2005). <a href="https://doi.org/10.1016/j.evolhumbehav.2004.08.002">doi.org</a></li>
@@ -169,9 +138,7 @@ body { margin: 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); paddi
 <script>
 (function () {
   const swRow = (s, name, v) => `<div class="r"><span class="sw ${s}"></span><span>${name}</span><span class="v">${v}</span></div>`;
-  const pct = p => Math.round(p * 100) + "%";
   const signed = v => (v < -0.005 ? "−" : "") + Math.abs(v).toFixed(2);
-  const hours = h => h < 1 ? Math.round(h * 60) + " minutes" : (Math.round(h * 10) / 10) + (h === 1 ? " hour" : " hours");
 
   function tooltip(fig) {
     let t = fig.querySelector(".tt-pop");
@@ -191,12 +158,6 @@ body { margin: 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); paddi
     const W = Math.max(280, el.clientWidth);
     const svg = d3.select(el).append("svg").attr("width", W).attr("height", H).attr("viewBox", `0 0 ${W} ${H}`);
     return { svg, W };
-  }
-  function xTicks(svg, x, ticks, yb, fmt = v => v) {
-    ticks.forEach(v => {
-      svg.append("line").attr("class", "xt").attr("x1", x(v)).attr("x2", x(v)).attr("y1", yb).attr("y2", yb + 4);
-      svg.append("text").attr("class", "tk").attr("x", x(v)).attr("y", yb + 17).attr("text-anchor", "middle").text(fmt(v));
-    });
   }
   function axisLabels(svg, W, H, m, xl, yl) {
     svg.append("text").attr("class", "axlab").attr("x", (m.l + W - m.r) / 2).attr("y", H - 6).attr("text-anchor", "middle").text(xl);
@@ -252,48 +213,8 @@ body { margin: 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); paddi
     };
   }
 
-  // Figure 2: equation (2), the same peak with a long and a chosen settling time
-  function figSettle() {
-    const el = document.getElementById("chart-settle"), fig = el.closest("figure"), tip = tooltip(fig);
-    const tIn = document.getElementById("tau"), tOut = document.getElementById("tau-v"), read = document.getElementById("tau-read");
-    const OLD = 8, LINE = 0.3, N = 24, above = tau => tau * Math.log(1 / LINE);
-    function draw() {
-      const tau = +tIn.value;
-      tOut.textContent = hours(tau);
-      const D = d3.range(0, N * 10 + 1).map(i => ({ t: i / 10, now: Math.exp(-i / 10 / tau), old: Math.exp(-i / 10 / OLD) }));
-      const H = 250, m = { t: 14, r: 18, b: 44, l: 50 };
-      const { svg, W } = frame(el, H);
-      const x = d3.scaleLinear().domain([0, N]).range([m.l, W - m.r]);
-      const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
-      [0, 0.25, 0.5, 0.75, 1].forEach(v => {
-        svg.append("line").attr("class", "gl").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(v)).attr("y2", y(v));
-        svg.append("text").attr("class", "tk").attr("x", m.l - 8).attr("y", y(v)).attr("dy", ".32em").attr("text-anchor", "end").text(pct(v));
-      });
-      xTicks(svg, x, [0, 6, 12, 18, 24], H - m.b);
-      axisLabels(svg, W, H, m, "Hours after the trigger", "Reaction left");
-      svg.append("line").attr("class", "mark").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(LINE)).attr("y2", y(LINE));
-      svg.append("text").attr("class", "ann").attr("x", W - m.r).attr("y", y(LINE) - 6).attr("text-anchor", "end").text("takes over my day");
-      svg.append("path").datum(D).attr("class", "ln ref").attr("d", d3.line().x(d => x(d.t)).y(d => y(d.old)));
-      svg.append("path").datum(D).attr("class", "ln s1").attr("d", d3.line().x(d => x(d.t)).y(d => y(d.now)));
-      const tn = above(tau);
-      svg.append("circle").attr("class", "dot").attr("cx", x(tn)).attr("cy", y(LINE)).attr("r", 4.5);
-      const vr = svg.append("line").attr("class", "cross").attr("y1", m.t).attr("y2", H - m.b).style("display", "none");
-      svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
-        .on("pointermove", ev => {
-          const d = D[Math.max(0, Math.min(N * 10, Math.round(x.invert(d3.pointer(ev)[0]) * 10)))];
-          vr.style("display", null).attr("x1", x(d.t)).attr("x2", x(d.t));
-          tip.innerHTML = `<div class="h">${hours(d.t)} after</div>` + swRow("s1", "Now", pct(d.now)) + swRow("ref", "Before", pct(d.old));
-          tip.hidden = false; placeTip(tip, fig, el, x(d.t), m.t);
-        })
-        .on("pointerleave", () => { vr.style("display", "none"); tip.hidden = true; });
-      read.textContent = `With τ = ${hours(tau)}, the reaction stays above the line for ${hours(tn)}, instead of ${hours(above(OLD))}. The peak is the same.`;
-    }
-    tIn.addEventListener("input", draw);
-    return draw;
-  }
-
   function start() {
-    const draws = [figBoth(), figSettle()];
+    const draws = [figBoth()];
     draws.forEach(f => f());
     let w = 0;
     new ResizeObserver(() => {
